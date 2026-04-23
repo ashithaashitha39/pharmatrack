@@ -1,0 +1,212 @@
+/* ============================= */
+/* 📄 BODY */
+/* ============================= */
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+
+/* ============================= */
+/* 📦 LOGIN CONTAINER */
+/* ============================= */
+
+.login-container {
+    position: relative;
+    z-index: 2;
+
+    width: 380px;
+    padding: 50px 40px;
+
+    margin: auto;
+    margin-top: 12vh;
+
+    text-align: center;
+
+    background: rgba(8, 15, 35, 0.7);
+    backdrop-filter: blur(22px);
+
+    border-radius: 24px;
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    box-shadow: 
+        0 25px 80px rgba(0,0,0,0.8),
+        0 0 40px rgba(14,165,233,0.25);
+
+    animation: fadeUp 0.8s ease;
+    transition: 0.4s;
+}
+
+/* glow border */
+.login-container::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+
+    border-radius: 26px;
+    background: linear-gradient(120deg, #3b82f6, #06b6d4, #3b82f6);
+    background-size: 200%;
+
+    z-index: -1;
+    filter: blur(12px);
+    opacity: 0.5;
+
+    animation: borderGlow 6s linear infinite;
+}
+
+@keyframes borderGlow {
+    0% { background-position: 0%; }
+    100% { background-position: 200%; }
+}
+
+/* hover lift */
+.login-container:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+
+/* ============================= */
+/* ✨ ENTRY ANIMATION */
+/* ============================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================= */
+/* 🧾 TITLE */
+/* ============================= */
+
+.login-container h1 {
+    font-size: 36px;
+    font-weight: 800;
+
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+/* glowing underline */
+.login-container h1::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 3px;
+    margin: 10px auto 0;
+
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+    border-radius: 10px;
+
+    box-shadow: 0 0 12px rgba(59,130,246,0.7);
+}
+
+
+/* ============================= */
+/* 🧾 SUBTITLE */
+/* ============================= */
+
+.subtitle {
+    color: #94a3b8;
+    margin-bottom: 30px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+
+/* ============================= */
+/* 🧾 INPUT (MODERN STYLE) */
+/* ============================= */
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 14px 0;
+
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+
+    background: rgba(255,255,255,0.04);
+    color: #e2e8f0;
+
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+/* focus effect */
+input:focus {
+    border-color: #06b6d4;
+    background: rgba(255,255,255,0.08);
+
+    box-shadow: 
+        0 0 12px rgba(6,182,212,0.6),
+        inset 0 0 5px rgba(255,255,255,0.1);
+
+    transform: scale(1.02);
+}
+
+
+/* ============================= */
+/* 🔘 BUTTON */
+/* ============================= */
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.03);
+
+    box-shadow: 
+        0 0 25px rgba(6,182,212,0.8),
+        0 10px 30px rgba(0,0,0,0.5);
+}
+
+
+/* ============================= */
+/* 🔗 LINK */
+/* ============================= */
+
+a {
+    display: block;
+    margin-top: 20px;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+a:hover {
+    color: #e2e8f0;
+    text-decoration: underline;
+}

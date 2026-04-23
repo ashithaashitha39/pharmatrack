@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Insight Reports | PharmaTrack</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/insightreports.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="home-bg"></div>
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>Insight Reports 📊</h2>
+        <button class="sidebar-btn" data-module="pharmavalut">PharmaVault</button>
+        <button class="sidebar-btn" data-module="stockflow">StockFlow</button>
+        <button class="sidebar-btn" data-module="supplyhub">SupplyHub</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div id="module-title"><h2>Select a module to view report</h2></div>
+        <div id="module-content">
+            <p class="placeholder">Click a module from the left to load its graphs.</p>
+        </div>
+    </main>
+
+</div>
+
+<script src="{% static 'js/insightreports.js' %}"></script>
+
+</body>
+</html>

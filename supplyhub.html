@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SupplyHub | PharmaTrack</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/supplyhub.css' %}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+</head>
+
+<body>
+<div class="home-bg"></div>
+<div class="container">
+    <h1 class="title">
+        💊 <span class="glow">SupplyHub</span>
+    </h1>
+    <p class="page-sub">Manage Suppliers, Orders & Distribution</p>
+
+    <div class="card-grid">
+
+        <a href="{% url 'suppliers' %}" class="card">
+            <i class="icon fa fa-users"></i>
+            <h2>Suppliers</h2>
+            <p>Add & manage supplier details</p>
+        </a>
+
+        <a href="{% url 'purchase_orders' %}" class="card">
+            <i class="icon fa fa-file-invoice"></i>
+            <h2>Purchase Orders</h2>
+            <p>Create & track orders</p>
+        </a>
+
+        <a href="{% url 'stores' %}" class="card">
+            <i class="fa fa-clinic-medical"></i>
+            <h2>Medistores</h2>
+          <p>Manage medical stores</p>
+        </a>
+
+        <a href="{% url 'distribution' %}" class="card">
+            <i class="icon fa fa-truck"></i>
+            <h2>Distribution</h2>
+            <p>Track medicine distribution</p>
+        </a>
+
+         
+    </div>
+</div>
+
+</body>
+</html>

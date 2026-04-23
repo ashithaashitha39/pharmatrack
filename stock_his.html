@@ -1,0 +1,34 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<h2>Stock History / Audit Log</h2>
+
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th>Medicine</th>
+            <th>Type</th>
+            <th>Quantity</th>
+            <th>From Location</th>
+            <th>To Location</th>
+            <th>User</th>
+            <th>Reason</th>
+            <th>Timestamp</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for movement in movements %}
+        <tr>
+            <td>{{ movement.medicine.name }}</td>
+            <td>{{ movement.movement_type }}</td>
+            <td>{{ movement.quantity }}</td>
+            <td>{% if movement.from_location %}{{ movement.from_location.name }}{% else %}-{% endif %}</td>
+            <td>{% if movement.to_location %}{{ movement.to_location.name }}{% else %}-{% endif %}</td>
+            <td>{{ movement.user.username }}</td>
+            <td>{{ movement.reason }}</td>
+            <td>{{ movement.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

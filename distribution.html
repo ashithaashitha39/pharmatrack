@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Distribution</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/supplyhub.css' %}">
+</head>
+
+<body>
+<div class="home-bg"></div>
+<div class="container">
+    <h1 class="page-header">Distribution</h1>
+
+    <!-- FORM -->
+    <div class="form-box">
+        <h3>Distribute Medicine</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <select name="medicine" required>
+                <option value="">Select Medicine</option>
+                {% for m in medicines %}
+                <option value="{{ m.id }}">{{ m.name }}</option>
+                {% endfor %}
+            </select>
+            
+<select name="medical_store" required>
+    <option value="">Select Medical Store</option>
+    {% for store in stores %}
+    <option value="{{store.id}}">{{store.name}}</option>
+    {% endfor %}
+
+</select>
+            <input type="number" name="quantity" placeholder="Quantity" required>
+            <input type="text" name="address" placeholder="Address">
+            <textarea name="notes" placeholder="Notes"></textarea>
+
+            <button class="btn">Distribute</button>
+        </form>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Receiver</th>
+                    <th>Type</th>
+                    <th>Medicine</th>
+                    <th>Qty</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for d in distributions %}
+                <tr>
+                    <td>{{ d.receiver_name }}</td>
+                    <td>{{ d.distribution_type }}</td>
+                    <td>{{ d.medicine.name }}</td>
+                    <td>{{ d.quantity }}</td>
+                    <td>{{ d.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{% url 'supplyhub' %}" class="btn">⬅ Back</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Stores | SupplyHub</title>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/supplyhub.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PAGE TITLE -->
+    <h1 class="page-header">🏥 Medical Store Management</h1>
+
+    <!-- SUCCESS MESSAGE -->
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <!-- ============================= -->
+    <!-- ➕ ADD STORE FORM -->
+    <!-- ============================= -->
+    <div class="form-box">
+
+        <h3>Add Medical Store</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="name" placeholder="Store Name" required>
+            <input type="text" name="owner_name" placeholder="Owner Name">
+            <input type="text" name="phone" placeholder="Phone Number">
+            <input type="text" name="address" placeholder="Address">
+
+            <button class="btn">Add Store</button>
+        </form>
+
+    </div>
+
+    <!-- ============================= -->
+    <!-- 📊 STORE LIST TABLE -->
+    <!-- ============================= -->
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Store Name</th>
+                    <th>Owner</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for store in stores %}
+                <tr>
+                    <td>{{ store.name }}</td>
+                    <td>{{ store.owner_name }}</td>
+                    <td>{{ store.phone }}</td>
+                    <td>{{ store.address }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="text-align:center; padding:20px;">
+                        No medical stores added yet
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- BACK BUTTON -->
+    <a href="{% url 'supplyhub' %}" class="btn">⬅ Back to SupplyHub</a>
+
+</div>
+
+</body>
+</html>

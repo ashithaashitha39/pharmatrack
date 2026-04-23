@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>StockFlow Dashboard</title>
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+<link rel="stylesheet" href="{% static 'css/stockflow.css' %}">
+</head>
+<div class="home-bg"></div>
+<body class="dashboard">
+
+<aside class="sidebar">
+<h2>💊 StockFlow</h2>
+<ul>
+<li><a href="{% url 'stock_in' %}">Stock In</a></li>
+<li><a href="{% url 'stock_out' %}">Stock Out</a></li>
+<li><a href="{% url 'stock_history' %}">History</a></li>
+</ul>
+</aside>
+
+<main class="content">
+
+<h1>Dashboard</h1>
+
+<section class="stats">
+
+<div class="stat-card">
+Total Medicines<br>
+<strong>{{ medicines.count }}</strong>
+</div>
+
+<div class="stat-card">
+Total Batches<br>
+<strong>{{ total_batches }}</strong>
+</div>
+
+<div class="stat-card">
+Stock IN<br>
+<strong>{{ stock_in_qty }}</strong>
+</div>
+
+<div class="stat-card">
+Stock OUT<br>
+<strong>{{ stock_out_qty }}</strong>
+</div>
+
+</section>
+
+</main>
+</body>
+</html>

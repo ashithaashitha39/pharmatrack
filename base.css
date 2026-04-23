@@ -1,0 +1,52 @@
+/* ============================= */
+/* 🌌 MAIN BACKGROUND */
+/* ============================= */
+
+body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    color: #e2e8f0;
+
+    background: radial-gradient(circle at 20% 30%, #7291e7, transparent),
+                radial-gradient(circle at 80% 70%, #0ea5e9, transparent),
+                #020617;
+
+    background-size: 200% 200%;
+    animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+/* ============================= */
+/* ✨ PARTICLE LAYER */
+/* ============================= */
+
+.home-bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.home-bg::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    background-image: radial-gradient(#e0f2fe 3px, transparent 3px);
+    background-size: 40px 40px;
+
+    opacity: 0.20;
+    animation: particlesMove 20s linear infinite;
+}
+
+@keyframes particlesMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}

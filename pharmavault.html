@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>💊 PharmaVault</title>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pharmavault.css' %}">
+</head>
+
+<body>
+<div class="home-bg"></div>
+<!-- ============================= -->
+<!-- 🧭 SIDEBAR -->
+<!-- ============================= -->
+<aside class="sidebar">
+
+    <h2 class="pharma-title">💊 PharmaVault</h2>
+
+    <ul>
+        <li class="active">📊 Overview</li>
+    </ul>
+
+    <p class="menu-title">ACTIONS</p>
+
+    <!-- NO JS SAFE NAVIGATION -->
+    <a class="sidebar-link" href="#medicineForm">➕ Add Medicine</a>
+    <a class="sidebar-link" href="#batchForm">📦 Add Batch</a>
+
+</aside>
+
+<!-- ============================= -->
+<!-- 📦 MAIN CONTENT -->
+<!-- ============================= -->
+<main class="content">
+
+    <!-- TITLE -->
+    <div class="dashboard-header">
+        <h1>💊 PharmaVault Dashboard</h1>
+    </div>
+
+     {% if low_stock > 0 %}
+    <div class="alert low-stock">
+        ⚠️ {{ low_stock }} medicines are low in stock!
+    </div>
+    {% endif %}
+
+    {% if expiring > 0 %}
+    <div class="alert expiring">
+        ⏰ {{ expiring }} batches are expiring soon!
+    </div>
+    {% endif %}
+
+    <!-- SEARCH -->
+    <form class="search-bar" onsubmit="return false;">
+        <input type="text" id="searchInput" placeholder="Search medicine or batch...">
+    </form>
+
+    <!-- ============================= -->
+    <!-- 📊 STATS -->
+    <!-- ============================= -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <h2>{{ total_medicines }}</h2>
+            <p>Total Medicines</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_batches }}</h2>
+            <p>Total Batches</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ low_stock }}</h2>
+            <p>Low Stock</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ expiring }}</h2>
+            <p>Expiring Soon</p>
+        </div>
+
+    </section>
+
+    <!-- ============================= -->
+    <!-- ➕ ADD MEDICINE FORM -->
+    <!-- ============================= -->
+    <div id="medicineForm" class="form-card">
+
+        <h3>➕ Add Medicine</h3>
+
+        <form method="POST" action="{% url 'add_medicine' %}">
+            {% csrf_token %}
+
+            <input type="text" name="name" placeholder="Medicine Name" required>
+
+            <button type="submit">Save Medicine</button>
+        </form>
+
+    </div>
+
+    <!-- ============================= -->
+    <!-- 📦 ADD BATCH FORM -->
+    <!-- ============================= -->
+    <div id="batchForm" class="form-card">
+
+        <h3>📦 Add Batch</h3>
+
+        <form method="POST" action="{% url 'add_batch' %}">
+            {% csrf_token %}
+
+            <select name="medicine" required>
+                <option value="">Select Medicine</option>
+                {% for med in medicines %}
+                    <option value="{{ med.id }}">{{ med.name }}</option>
+                {% endfor %}
+            </select>
+
+            <input type="text" name="batch_number" placeholder="Batch Number" required>
+
+            <input type="number" name="stock" placeholder="Stock" required>
+
+            <input type="month" name="expiry" required>
+
+            <button type="submit">Save Batch</button>
+
+        </form>
+
+    </div>
+
+    <!-- ============================= -->
+    <!-- 📊 TABLE -->
+    <!-- ============================= -->
+    <table>
+
+        <thead>
+            <tr>
+                <th>Medicine</th>
+                <th>Batch</th>
+                <th>Stock</th>
+                <th>Expiry</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for batch in batches %}
+            <tr>
+                <td>{{ batch.medicine.name }}</td>
+                <td>{{ batch.batch_number }}</td>
+                <td>{{ batch.stock }}</td>
+                <td>{{ batch.expiry }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align:center; padding:20px;">
+                    No data found
+                </td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</main>
+<script src="{% static 'js/pharmavault.js' %}"></script>
+</body>
+</html>

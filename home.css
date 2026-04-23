@@ -1,0 +1,359 @@
+/* ============================= */
+/* 🌌 BACKGROUND (UNCHANGED) */
+/* ============================= */
+
+.home-bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background-size: 300% 300%;
+    animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.home-bg::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(white 3px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.15;
+    animation: particlesMove 20s linear infinite;
+}
+
+@keyframes particlesMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+/* ============================= */
+/* 💫 GLOW EFFECTS */
+/* ============================= */
+
+.glow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 1;
+}
+
+.glow.one {
+    background: #3b82f6;
+    top: 10%;
+    left: 10%;
+}
+
+.glow.two {
+    background: #06b6d4;
+    bottom: 10%;
+    right: 10%;
+}
+
+/* ============================= */
+/* 📦 GLOBAL CENTER CONTAINER */
+/* ============================= */
+
+.container {
+    position: relative;
+    z-index: 2;
+
+    max-width: 900px;
+    margin: 90px auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+
+    text-align: center;
+}
+
+/* ============================= */
+/* 🧠 WRAPPER CARD (IMPORTANT FIX) */
+/* ============================= */
+
+.content-wrapper {
+    width: 100%;
+
+    padding: 35px 30px;
+
+    border-radius: 26px;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.18);
+
+    box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* ============================= */
+/* 💊 CAPSULE LOGO - FIXED SAFE VERSION */
+/* ============================= */
+
+.capsule-logo {
+    position: relative;
+    width: 240px;
+    height: 100px;
+    margin: 0 auto;
+
+    display: flex;
+    border-radius: 100px;
+
+    animation: floatLogo 4s ease-in-out infinite;
+
+    /* IMPORTANT FIX */
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* floating animation */
+@keyframes floatLogo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* LEFT SIDE */
+.capsule-left {
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(135deg, #f18e8e, #6297dd);
+    border-top-left-radius: 100px;
+    border-bottom-left-radius: 100px;
+}
+
+/* RIGHT SIDE */
+.capsule-right {
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(135deg, #eeeec7, #62e7dd);
+    border-top-right-radius: 100px;
+    border-bottom-right-radius: 100px;
+}
+
+/* INNER GLOW LAYER */
+.capsule-inner {
+    position: absolute;
+    left: 50%;
+    top: 15%;
+    width: 80%;
+    height: 60%;
+
+    transform: translateX(-50%);
+    border-radius: 100px;
+
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+
+    pointer-events: none;
+}
+
+/* CENTER DIVIDER LINE */
+.capsule-logo::after {
+    content: "";
+    position: absolute;
+
+    left: 50%;
+    top: 20%;
+
+    width: 2px;
+    height: 60%;
+
+    background: rgba(0,0,0,0.2);
+
+    transform: translateX(-50%);
+}
+
+/* ============================= */
+/* 🔤 TEXT INSIDE CAPSULE */
+/* ============================= */
+
+.logo-letters {
+    position: absolute;
+    inset:0;
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 50px;
+
+    z-index: 5;
+}
+
+/* P LETTER */
+.letter-p {
+    font-size: 80px;
+    font-weight: 900;
+    color: #f9f7f7;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* T LETTER (FIXED ROTATION) */
+.letter-t {
+    font-size: 80px;
+    font-weight: 900;
+    color: #276891;
+
+    transform: rotate(90deg); 
+    display: flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* ARROW (BIGGER + SMOOTH ANIMATION) */
+.arrow {
+    position: absolute;
+    left: 10%;
+
+    font-size: 32px; /* bigger */
+    color: #0ea5e9;
+
+    animation: moveArrow 2.5s linear infinite;
+}
+
+@keyframes moveArrow {
+    0% { left: 10%; opacity: 0; }
+    50% { opacity: 1; }
+    100% { left: 75%; opacity: 0; }
+}
+
+/* ============================= */
+/* 🛑 IMPORTANT SAFETY FIX */
+/* ============================= */
+
+.logo-letters,
+.capsule-left,
+.capsule-right {
+    overflow: hidden;
+}
+
+.capsule-logo * {
+    box-sizing: border-box;
+}
+
+/* ============================= */
+/* 🔤 TITLE CARD (COLOURFUL + PREMIUM) */
+/* ============================= */
+
+.title {
+    font-size: 44px;
+    font-weight: 900;
+
+    padding: 14px 26px;
+    border-radius: 18px;
+
+    color: white;
+
+    background: linear-gradient(135deg, #6366f1, #06b6d4, #f97316);
+    background-size: 200% 200%;
+    animation: gradientMove 5s ease infinite, floatTitle 3s ease-in-out infinite;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatTitle {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+/* ============================= */
+/* ✨ SUBTITLE (UPGRADED CARD) */
+/* ============================= */
+
+.subtitle {
+    font-size: 16px;
+
+    padding: 10px 18px;
+
+    border-radius: 14px;
+
+    color: #e0f2fe;
+
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ============================= */
+/* ℹ INFO TEXT */
+/* ============================= */
+
+.info {
+    color: #bae6fd;
+    font-size: 14px;
+}
+
+/* ============================= */
+/* 🔘 BUTTONS */
+/* ============================= */
+
+.buttons {
+    display: flex;
+    gap: 18px;
+}
+
+.btn {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+
+    padding: 12px 22px;
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+/* ============================= */
+/* 📌 FOOTER */
+/* ============================= */
+
+.footer {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+
+    color: #e0f2fe;
+    font-size: 13px;
+}

@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<title>Pharmatrack</title>
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+</head>
+<body>
+    <div class="home-bg"></div>
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="container">
+        <div class="capsule-logo">
+        <div class="capsule-left"></div>
+        <div class="capsule-right"></div>
+        <div class="capsule-inner"></div>
+
+        <div class="logo-letters">
+            <span class="letter-p">P</span>
+            <span class="letter-t">T</span>
+                <span class="arrow">→</span>
+            </span>
+        </div>
+    <div class="capsule-highlight"></div>
+    </div>
+        <h1 class="title">Welcome to <span class="pulse">Pharmatrack💊</span></h1>
+        <p class="subtitle">Pharmaceutical Stock and Distribution Management System</p>
+        <p class="info">Manage medicine stock,batches and distribution efficiently!</p>
+        <div class="buttons">
+            <a href="/login/">
+            <button class="btn">Login🔐</button></a>
+            <a href="/about/">
+        <button class="btn">About System📘</button></a>
+        </div>
+</div>
+<footer class="footer">
+    <p>©2026 PharmaTrack|Pharmaceutical Stock & Distribution Management System</p>
+</footer>
+ <script src="{% static 'js/script.js'%}"></script>
+</body>
+</html>

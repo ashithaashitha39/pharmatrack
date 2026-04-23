@@ -1,0 +1,14 @@
+.stock-container {
+    display:block;
+    width:100%;
+}
+.stock-container h1 {
+    display:block;
+margin-top:8px;
+}
+.stock-list li {
+    margin-top:12px;
+    cursor: pointer;
+    pointer-events:auto;
+    display:block;
+}

@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Stock In</title>
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+<link rel="stylesheet" href="{% static 'css/stockflow.css' %}">
+</head>
+
+<body>
+
+<main class="content">
+    <div class="home-bg"></div>
+<h1>Add Stock</h1>
+
+<form method="POST">
+{% csrf_token %}
+
+<!-- MEDICINE -->
+<select name="medicine" required>
+<option value="">Select Medicine</option>
+{% for med in medicines %}
+<option value="{{ med.id }}">{{ med.name }}</option>
+{% endfor %}
+</select>
+
+<!-- QUANTITY -->
+<input type="number" name="qty" placeholder="Quantity" required>
+
+
+<select name="supplier" required>
+<option value="">Select Supplier</option>
+{% for s in suppliers %}
+<option value="{{ s.id }}">{{ s.name }}</option>
+{% endfor %}
+</select>
+
+<!-- DATE -->
+<input type="date" name="date" required>
+
+<!-- NOTES -->
+<textarea name="notes" placeholder="Notes"></textarea>
+
+<button type="submit">Add Stock</button>
+
+</form>
+
+</main>
+</body>
+</html>

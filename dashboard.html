@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pharma Dashboard</title>
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body>
+<div class="home-bg"></div>
+<div class="dashboard-container">
+<h1 class="dashboard-title"> Pharma Control Center</h1>
+<p class="dashboard-text">Smart Pharmaceutical Stock & Distribution Management System</p>
+</div>
+
+<div class="dashboard card-grid dashboard-grid">
+
+<a href="{% url 'pharmavault' %}" class="card">
+
+<div class="icon">💊</div>
+
+<h2>PharmaVault</h2>
+
+<p>Medicine & Batch Control</p>
+
+</a>
+
+
+<a href="{% url 'stockflow_main' %}" class="card">
+
+<div class="icon">📦</div>
+
+<h2>StockFlow</h2>
+
+<p>Stock & Distribution Center</p>
+
+</a>
+
+
+<a href="{% url 'supplyhub' %}" class="card">
+
+<div class="icon">🚚</div>
+
+<h2>SupplyHub</h2>
+
+<p>Distributor Management</p>
+
+</a>
+
+
+<a href="{% url 'insights_dashboard' %}" class="card">
+
+<div class="icon">📊</div>
+
+<h2>InsightReports</h2>
+
+<p>Reporting & Monitoring</p>
+
+</a>
+
+</div>
+<script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>

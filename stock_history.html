@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Stock History</title>
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+<link rel="stylesheet" href="{% static 'css/stockflow.css' %}">
+</head>
+
+<body>
+<div class="home-bg"></div>
+<main class="content">
+
+<h1>Stock History</h1>
+
+<table>
+<thead>
+<tr>
+<th>Medicine</th>
+<th>Type</th>
+<th>Quantity</th>
+<th>Date</th>
+<th>Supplier</th>
+<th>Receiver</th>
+<th>Notes</th>
+</tr>
+</thead>
+
+<tbody>
+{% for r in records %}
+<tr>
+<td>{{ r.medicine.name }}</td>
+<td>{{ r.flow_type }}</td>
+<td>{{ r.qty }}</td>
+<td>{{ r.date }}</td>
+<td>
+    {% if record.flow_type == "IN" %}
+      {{ r.receiver }}
+      {% else %}
+      {% endif %}
+</td>
+<td> 
+    {% if record.flow_type == "OUT" %}
+    {{ record.receiver }}
+    {% else %}
+    {% endif %}
+    </td>
+<td>{{ r.notes }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="6">No Data</td></tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</main>
+</body>
+</html>

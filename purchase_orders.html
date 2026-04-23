@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Purchase Orders</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/supplyhub.css' %}">
+</head>
+
+<body>
+<div class="home-bg"></div>
+<div class="container">
+    <h1 class="page-header">Purchase Orders</h1>
+
+    <!-- FORM -->
+    <div class="form-box">
+        <h3>Create Order</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <select name="supplier" required>
+                <option value="">Select Supplier</option>
+                {% for s in suppliers %}
+                <option value="{{ s.id }}">{{ s.name }}</option>
+                {% endfor %}
+            </select>
+
+            <select name="medicine" required>
+                <option value="">Select Medicine</option>
+                {% for m in medicines %}
+                <option value="{{ m.id }}">{{ m.name }}</option>
+                {% endfor %}
+            </select>
+
+            <input type="number" name="quantity" placeholder="Quantity" required>
+            <input type="date" name="expected_date">
+
+            <textarea name="notes" placeholder="Notes"></textarea>
+
+            <button class="btn">Create Order</button>
+        </form>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Supplier</th>
+                    <th>Medicine</th>
+                    <th>Qty</th>
+                    <th>Status</th>
+                    <th>Delivery date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for po in orders %}
+                <tr>
+                    <td>#{{ po.id }}</td>
+                    <td>{{ po.supplier.name }}</td>
+                    <td>{{ po.medicine.name }}</td>
+                    <td>{{ po.quantity }}</td>
+                    <td>{{ po.status }}</td>
+                    <td>
+                        <form method="POST" action="{% url 'update_po_status' po.id %}">
+    {% csrf_token %}
+
+    <select name="status">
+        <option value="PENDING" {% if po.status == 'PENDING' %}selected{% endif %}>
+    Pending
+</option>
+
+<option value="APPROVED" {% if po.status == 'APPROVED' %}selected{% endif %}>
+    Approved
+</option>
+
+<option value="RECEIVED" {% if po.status == 'RECEIVED' %}selected{% endif %}>
+    Received
+</option>
+
+<option value="CANCELLED" {% if po.status == 'CANCELLED' %}selected{% endif %}>
+    Cancelled
+</option>
+    </select>
+
+    <button type="submit">Update</button>
+</form>
+</td>
+                    <td>{{ po.delivery_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{% url 'supplyhub' %}" class="btn">⬅ Back</a>
+</div>
+
+</body>
+</html>

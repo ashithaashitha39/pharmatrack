@@ -1,0 +1,197 @@
+/* ============================= */
+/* 📐 LAYOUT WRAPPER */
+/* ============================= */
+
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* ============================= */
+/* 📌 SIDEBAR */
+/* ============================= */
+
+.sidebar {
+    width: 260px;
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    border-right: 1px solid #e5e7eb;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+
+    position: relative;
+}
+
+/* Sidebar Title Card */
+.sidebar h2 {
+    padding: 12px 14px;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    color: white;
+
+    font-size: 1.3rem;
+    font-weight: 900;
+
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Sidebar Buttons */
+.sidebar-btn {
+    padding: 12px 14px;
+    border-radius: 12px;
+
+    border: 1px solid #e5e7eb;
+    background: white;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+
+    text-align: left;
+}
+
+.sidebar-btn:hover {
+    transform: translateX(6px);
+    background: linear-gradient(135deg, #eef2ff, #ecfeff);
+    border-color: #6366f1;
+}
+
+/* Active Button */
+.sidebar-btn.active {
+    background: linear-gradient(135deg, #6366f1, #06b6d4);
+    color: white;
+}
+
+/* ============================= */
+/* 📦 MAIN CONTENT */
+/* ============================= */
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    overflow-y: auto;
+}
+
+/* ============================= */
+/* 🧠 TITLE CARD */
+/* ============================= */
+
+#module-title h2 {
+    display: inline-block;
+
+    padding: 14px 20px;
+    border-radius: 16px;
+
+    background: linear-gradient(135deg, #ffffff, #f1f5f9);
+    border: 1px solid #e5e7eb;
+
+    font-size: 1.6rem;
+    font-weight: 900;
+
+    color: #111827;
+
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+
+    animation: pop 0.5s ease, float 3s ease-in-out infinite;
+}
+
+/* Decorative underline */
+#module-title h2::after {
+    content: "";
+    display: block;
+
+    width: 60%;
+    height: 3px;
+
+    margin-top: 6px;
+    border-radius: 10px;
+
+    background: linear-gradient(90deg, #6366f1, #06b6d4, #f97316);
+}
+
+/* ============================= */
+/* 📊 CONTENT AREA */
+/* ============================= */
+
+#module-content {
+    margin-top: 20px;
+    padding: 20px;
+
+    border-radius: 16px;
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+
+    min-height: 400px;
+
+    transition: 0.3s ease;
+}
+
+/* ============================= */
+/* 🧩 PLACEHOLDER */
+/* ============================= */
+
+.placeholder {
+    text-align: center;
+    padding-top: 140px;
+    color: #6b7280;
+}
+
+/* ============================= */
+/* ✨ ANIMATIONS */
+/* ============================= */
+
+@keyframes pop {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+    100% { transform: translateY(0); }
+}
+
+/* ============================= */
+/* 📱 RESPONSIVE FIX (IMPORTANT) */
+/* ============================= */
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 10px;
+    }
+
+    .sidebar-btn {
+        white-space: nowrap;
+        min-width: 120px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}

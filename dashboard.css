@@ -1,0 +1,253 @@
+/* ============================= */
+/* 📦 HEADER (GLASS HERO) */
+/* ============================= */
+
+.dashboard-container {
+    position: relative;
+    z-index: 2;
+
+    width: 75%;
+    margin: 60px auto 30px;
+    padding: 40px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(25px);
+
+    border-radius: 24px;
+
+    border: 1px solid rgba(255,255,255,0.6);
+
+    box-shadow: 
+        0 30px 80px rgba(0,0,0,0.2),
+        inset 0 1px 1px rgba(255,255,255,0.5);
+}
+
+/* gradient title */
+.dashboard-title {
+    font-size: 38px;
+    font-weight: 800;
+
+    background: linear-gradient(90deg, #2563eb, #06b6d4, #3b82f6);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: titleFlow 4s linear infinite;
+}
+
+@keyframes titleFlow {
+    from { background-position: 0%; }
+    to { background-position: 200%; }
+}
+
+.dashboard-text {
+    color: #475569;
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+
+/* ============================= */
+/* 📊 GRID */
+/* ============================= */
+
+.dashboard {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 40px;
+    padding: 40px;
+    max-width: 1350px;
+    margin: auto;
+}
+
+@media (max-width: 900px) {
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ============================= */
+/* 💎 PREMIUM GLASS CARD */
+/* ============================= */
+
+.card {
+    position: relative;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(22px);
+
+    border-radius: 20px;
+    padding: 35px;
+
+    text-align: center;
+    text-decoration: none;
+
+    color: #1e293b;
+
+    border: 1px solid rgba(255,255,255,0.6);
+
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.15);
+
+    transition: all 0.4s ease;
+}
+
+
+/* ✨ glowing gradient border */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(120deg, #3b82f6, #06b6d4, #3b82f6);
+    background-size: 200%;
+
+    opacity: 0;
+    z-index: -1;
+
+    transition: 0.4s;
+}
+
+/* ✨ shine effect */
+.card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+
+    transition: 0.6s;
+}
+
+/* hover magic */
+.card:hover {
+    transform: translateY(-12px) scale(1.05);
+
+    box-shadow: 
+        0 30px 70px rgba(0,0,0,0.25),
+        0 0 30px rgba(59,130,246,0.25);
+}
+
+.card:hover::before {
+    opacity: 0.6;
+    animation: borderMove 4s linear infinite;
+}
+
+.card:hover::after {
+    left: 100%;
+}
+
+@keyframes borderMove {
+    0% { background-position: 0%; }
+    100% { background-position: 200%; }
+}
+
+
+/* ============================= */
+/* 🎯 ICON */
+/* ============================= */
+
+.icon {
+    font-size: 48px;
+    margin-bottom: 18px;
+
+    animation: float 3s ease-in-out infinite;
+}
+
+/* color accents */
+.card:nth-child(1) .icon { color: #3b82f6; }
+.card:nth-child(2) .icon { color: #22c55e; }
+.card:nth-child(3) .icon { color: #f59e0b; }
+.card:nth-child(4) .icon { color: #ef4444; }
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+
+/* ============================= */
+/* 📝 TEXT */
+/* ============================= */
+
+.card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* ============================= */
+/* ✨ CURSOR GLOW */
+/* ============================= */
+
+.cursor-glow {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+
+    background: radial-gradient(circle, rgba(59,130,246,0.25), transparent);
+
+    border-radius: 50%;
+    pointer-events: none;
+
+    transform: translate(-50%, -50%);
+    z-index: 1;
+
+    transition: 0.1s;
+}
+
+
+/* ============================= */
+/* 💥 RIPPLE */
+/* ============================= */
+
+.ripple {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+
+    transform: scale(0);
+    animation: rippleAnim 0.6s linear;
+}
+
+@keyframes rippleAnim {
+    to {
+        transform: scale(15);
+        opacity: 0;
+    }
+}

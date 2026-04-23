@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>💊 PharmaVault</title>
+    <link rel="stylesheet" href="{% static 'css/pharmavault.css' %}">
+</head>
+<body>
+
+<!-- Floating Pills -->
+<div class="floating-pill pill1"></div>
+<div class="floating-pill pill2"></div>
+<div class="floating-pill pill3"></div>
+<div class="floating-pill pill4"></div>
+<div class="floating-pill pill5"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <h2 class="pharma-title">
+        <span class="pill-icon">💊</span> PharmaVault
+    </h2>
+    <ul>
+        <li><a href="{% url 'transfer_stock' %}">Transfer Stock</a></li>
+        <li><a href="{% url 'stock_history' %}">Stock History</a></li>
+    </ul>
+</aside>
+
+<!-- Main Content -->
+<main class="content">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<script src="{% static 'js/pharmavault.js' %}"></script>
+</body>
+</html>

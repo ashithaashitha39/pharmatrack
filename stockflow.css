@@ -1,0 +1,322 @@
+/* ============================= */
+/* 🌈 GLOBAL RESET */
+/* ============================= */
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    color: #0f172a;
+    background: transparent;
+}
+
+/* ============================= */
+/* 🧭 SIDEBAR (MODERN SaaS STYLE) */
+/* ============================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    width: 260px;
+    height: 100vh;
+
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+
+    border-right: 1px solid #e2e8f0;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: 5px 0 20px rgba(0,0,0,0.05);
+}
+
+/* SIDEBAR TITLE */
+.sidebar h2 {
+    font-size: 22px;
+    font-weight: 900;
+
+    color: #2563eb;
+
+    animation: fadeDown 0.6s ease;
+}
+
+/* LINKS */
+.sidebar a {
+    display: block;
+
+    padding: 12px;
+    margin: 8px 0;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    color: #1e293b;
+
+    background: #f1f5f9;
+
+    transition: 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    color: white;
+
+    transform: translateX(6px);
+}
+
+/* ============================= */
+/* 🌟 MAIN CONTENT CENTER SYSTEM */
+/* ============================= */
+
+.content {
+    margin-left: 260px;
+
+    padding: 40px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ============================= */
+/* ✨ MAIN HEADING (VERY MODERN) */
+/* ============================= */
+
+h1 {
+    font-size: 36px;
+    font-weight: 900;
+
+    text-align: center;
+
+    background: linear-gradient(90deg, #2563eb, #a78bfa, #22c55e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: popIn 0.6s ease;
+}
+
+/* underline glow */
+h1::after {
+    content: "";
+
+    display: block;
+
+    width: 120px;
+    height: 5px;
+
+    margin: 10px auto;
+
+    border-radius: 20px;
+
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+
+    animation: glow 2s infinite alternate;
+}
+
+/* ============================= */
+/* 📊 STATS CARDS (PREMIUM LOOK) */
+/* ============================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 18px;
+
+    width: 100%;
+    max-width: 1000px;
+
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 22px;
+
+    border-radius: 16px;
+
+    color: white;
+
+    text-align: center;
+
+    font-weight: bold;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+/* GRADIENT CARDS */
+.stat-card:nth-child(1) { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+.stat-card:nth-child(2) { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+.stat-card:nth-child(3) { background: linear-gradient(135deg, #22c55e, #4ade80); }
+.stat-card:nth-child(4) { background: linear-gradient(135deg, #f97316, #fb923c); }
+
+/* ============================= */
+/* 🧾 FORM CONTAINER (CENTER PREMIUM CARD) */
+/* ============================= */
+
+form {
+    width: 100%;
+    max-width: 650px;
+
+    margin: 30px auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 28px;
+
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+
+    position: relative;
+
+    animation: fadeUp 0.6s ease;
+}
+
+/* FORM TITLE BADGE */
+form::before {
+    content: "⚡ StockFlow Form";
+
+    position: absolute;
+    top: -12px;
+    left: 20px;
+
+    padding: 5px 14px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    color: white;
+
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* inputs */
+input, select, textarea {
+    padding: 12px;
+
+    border-radius: 12px;
+
+    border: 1px solid #cbd5e1;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 4px rgba(56,189,248,0.2);
+}
+
+/* BUTTON */
+button {
+    padding: 12px;
+
+    border-radius: 12px;
+
+    border: none;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ============================= */
+/* 📊 TABLE (MODERN CLEAN) */
+/* ============================= */
+
+table {
+    width: 100%;
+    max-width: 1000px;
+
+    margin-top: 25px;
+
+    border-collapse: collapse;
+
+    background: white;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+th {
+    padding: 14px;
+
+    background: #f1f5f9;
+
+    color: #0f172a;
+
+    font-weight: bold;
+}
+
+td {
+    padding: 12px;
+
+    text-align: center;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+/* ============================= */
+/* ✨ ANIMATIONS */
+/* ============================= */
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 8px #38bdf8; }
+    to { box-shadow: 0 0 18px #a78bfa; }
+}
